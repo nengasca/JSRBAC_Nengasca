@@ -1,0 +1,861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Pink Access</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7fb;
+            color: #493344;
+        }
+
+        :root {
+            --pink: #df6ba4;
+            --dark-pink: #bd477f;
+            --light-pink: #fff0f7;
+            --border: #f5e1ec;
+            --muted: #a18b9b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 35px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, #f4a1c8, #d65396);
+            color: white;
+            border-radius: 15px;
+            display: grid;
+            place-items: center;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            color: #bd477f;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .menu-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #b8a4b2;
+            padding: 10px;
+        }
+
+        .menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            margin: 5px 0;
+            border-radius: 12px;
+            color: #887486;
+            text-decoration: none;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .menu a span {
+            font-size: 19px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #fce7f2;
+            color: #c34486;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .upgrade-card {
+            padding: 17px;
+            background: linear-gradient(135deg, #fff0f7, #fbd7e9);
+            border-radius: 15px;
+            margin-bottom: 18px;
+        }
+
+        .upgrade-card h4 {
+            font-size: 13px;
+            color: #bd477f;
+        }
+
+        .upgrade-card p {
+            font-size: 10px;
+            color: #98758a;
+            margin-top: 7px;
+            line-height: 1.7;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            background: #fff0f5;
+            color: #c34486;
+            padding: 13px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .logout-btn:hover {
+            background: #fbd7e9;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .page-heading h1 {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .notification {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 4px 15px #eac9da55;
+            font-size: 19px;
+            position: relative;
+        }
+
+        .notification::after {
+            content: "";
+            position: absolute;
+            top: 9px;
+            right: 10px;
+            width: 7px;
+            height: 7px;
+            background: #ed609e;
+            border-radius: 50%;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 7px 13px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #eac9da55;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #f9d7e8;
+            color: #bd477f;
+            font-weight: 700;
+        }
+
+        .profile h4 {
+            font-size: 12px;
+        }
+
+        .profile p {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        /* WELCOME BANNER */
+
+        .welcome {
+            background: linear-gradient(115deg, #ec8ab8, #cb4e91);
+            border-radius: 22px;
+            padding: 34px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 25px #dc78a544;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 12px;
+            opacity: .92;
+            max-width: 420px;
+            line-height: 1.8;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            background: #ffffff35;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-art {
+            position: absolute;
+            right: 55px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 105px;
+            opacity: .22;
+        }
+
+        /* STATISTICS */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #f8e5ef;
+            padding: 21px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px #e9c5d933;
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #e9c5d966;
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            background: #fce8f2;
+            color: #ce5b96;
+        }
+
+        .stat-tag {
+            font-size: 9px;
+            background: #fff0f7;
+            color: #c34b87;
+            padding: 5px 8px;
+            border-radius: 20px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* CONTENT GRID */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #f8e5ef;
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 5px 20px #e9c5d933;
+        }
+
+        .panel h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        /* USER TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 420px;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            font-size: 10px;
+            color: #a995a5;
+            background: #fff8fb;
+        }
+
+        td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #f7eaf1;
+            font-size: 11px;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #fce3ef;
+            color: #c34486;
+            font-weight: 600;
+        }
+
+        .status {
+            background: #e5f7ed;
+            color: #399966;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+        }
+
+        .role {
+            background: #fce8f2;
+            color: #bf4d87;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 9px;
+        }
+
+        /* ACTIVITIES */
+
+        .activity {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f7eaf1;
+        }
+
+        .activity:last-child {
+            border: none;
+        }
+
+        .activity-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: #fce8f2;
+            border-radius: 11px;
+            color: #c34486;
+        }
+
+        .activity h4 {
+            font-size: 11px;
+        }
+
+        .activity p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #b8a4b2;
+            font-size: 10px;
+            padding: 28px 0 10px;
+        }
+
+        @media(max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                padding: 18px;
+            }
+
+            .layout {
+                display: block;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .menu a {
+                padding: 9px;
+                font-size: 11px;
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .upgrade-card {
+                display: none;
+            }
+
+            .main {
+                margin: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .welcome-art {
+                right: 10px;
+                font-size: 70px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">♡</div>
+            <div>
+                <h2>Pink Access</h2>
+                <p>Role Management System</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav class="menu">
+            <a href="#dashboard" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#users">
+                <span>♙</span> User Management
+            </a>
+
+            <a href="#activities">
+                <span>◷</span> Activities
+            </a>
+
+            <a href="#permissions">
+                <span>♧</span> Permissions
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="upgrade-card">
+                <h4>♡ Admin Access</h4>
+                <p>You have full system access. Manage your users and monitor system activities.</p>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <h1>Dashboard Overview</h1>
+                <p>Here's what's happening in your system today.</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="notification" title="Notifications">
+                    ♧
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4 id="username">Admin</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <span class="welcome-label">ADMINISTRATOR PANEL</span>
+
+            <h2>Hello, Admin! Welcome Back ♡</h2>
+
+            <p>
+                Manage your system with ease. Monitor user accounts,
+                review activities, and keep everything organized
+                in one place.
+            </p>
+
+            <div class="welcome-art">♡</div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section>
+
+            <div class="section-heading">
+                <h3>System Overview</h3>
+                <p>Account information</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♙</div>
+                        <span class="stat-tag">All roles</span>
+                    </div>
+                    <h2>03</h2>
+                    <p>Total User Roles</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♡</div>
+                        <span class="stat-tag">Admin</span>
+                    </div>
+                    <h2>01</h2>
+                    <p>Administrator Account</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">✿</div>
+                        <span class="stat-tag">Staff</span>
+                    </div>
+                    <h2>01</h2>
+                    <p>Staff Account</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">▤</div>
+                        <span class="stat-tag">Student</span>
+                    </div>
+                    <h2>01</h2>
+                    <p>Student Account</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- USERS AND ACTIVITIES -->
+        <div class="content-grid">
+
+            <!-- USER TABLE -->
+            <section class="panel" id="users">
+
+                <h3>♡ User Management</h3>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>USER</th>
+                                <th>ROLE</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">A</div>
+                                        <span>Admin</span>
+                                    </div>
+                                </td>
+                                <td><span class="role">Admin</span></td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">S</div>
+                                        <span>Staff</span>
+                                    </div>
+                                </td>
+                                <td><span class="role">Staff</span></td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar">S</div>
+                                        <span>Student</span>
+                                    </div>
+                                </td>
+                                <td><span class="role">Student</span></td>
+                                <td><span class="status">Active</span></td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- ACTIVITIES -->
+            <section class="panel" id="activities">
+
+                <h3>Recent Activities</h3>
+
+                <div class="activity">
+                    <div class="activity-icon">♙</div>
+                    <div>
+                        <h4>Admin Account</h4>
+                        <p>Administrator account is available.</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">✿</div>
+                    <div>
+                        <h4>Staff Account</h4>
+                        <p>Staff role is configured.</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">♡</div>
+                    <div>
+                        <h4>Student Account</h4>
+                        <p>Student role is configured.</p>
+                    </div>
+                </div>
+
+                <div class="activity">
+                    <div class="activity-icon">✓</div>
+                    <div>
+                        <h4>RBAC System</h4>
+                        <p>Three user roles are configured.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- PERMISSIONS -->
+        <section class="panel" id="permissions" style="margin-top:20px;">
+
+            <h3>♧ Administrator Permissions</h3>
+
+            <div class="activity">
+                <div class="activity-icon">✓</div>
+                <div>
+                    <h4>Manage User Roles</h4>
+                    <p>Administrator can access all three role dashboards.</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-icon">✓</div>
+                <div>
+                    <h4>System Monitoring</h4>
+                    <p>Administrator can view the system overview.</p>
+                </div>
+            </div>
+
+            <div class="activity">
+                <div class="activity-icon">✓</div>
+                <div>
+                    <h4>Access Management</h4>
+                    <p>Administrator has the highest access level.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 Pink Access. Made with ♡ for better management.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/auth.js"></script>
+
+<script>
+    if (requireRole("admin")) {
+
+        const session = getSession();
+
+        document.getElementById("username").textContent =
+            session.username;
+    }
+</script>
+
+</body>
+</html>

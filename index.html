@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 10% 15%, #ffd6e9, transparent 30%),
+                radial-gradient(circle at 90% 85%, #f8c4df, transparent 30%),
+                linear-gradient(135deg, #fff8fc, #fce8f3);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 42px;
+            background: rgba(255,255,255,.96);
+            border: 1px solid #ffe1ef;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(199,72,132,.15);
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            display: grid;
+            place-items: center;
+            border-radius: 23px;
+            background: linear-gradient(135deg,#f29ac5,#c9367e);
+            color: white;
+            font-size: 35px;
+            box-shadow: 0 10px 20px #c9367e40;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 28px;
+            color: #493344;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #a18b9b;
+            font-size: 12px;
+            margin: 8px 0 28px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #493344;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #f1d5e3;
+            border-radius: 12px;
+            outline: none;
+            background: #fffafd;
+            font-family: inherit;
+            font-size: 13px;
+        }
+
+        input:focus {
+            border-color: #df6ba4;
+            box-shadow: 0 0 0 3px #fce0ed;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg,#ed82b7,#ce3d85);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px #c9367e40;
+        }
+
+        #message {
+            text-align: center;
+            color: #d62e65;
+            font-size: 12px;
+            margin-top: 13px;
+        }
+
+        .demo {
+            margin-top: 25px;
+            padding: 16px;
+            border-radius: 13px;
+            background: #fff2f8;
+            font-size: 11px;
+            line-height: 2;
+            color: #806477;
+        }
+
+        .demo strong {
+            color: #bd477f;
+            font-size: 12px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #b8a4b2;
+            font-size: 10px;
+        }
+
+        @media(max-width: 480px) {
+            .login-card {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+
+        <div class="logo">♡</div>
+
+        <h1>Pink Access</h1>
+
+        <p class="subtitle">
+            Your space, your access, your dashboard.
+            <br>Welcome back! Please sign in.
+        </p>
+
+        <form id="login-form">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button class="login-btn" type="submit">
+                Sign In →
+            </button>
+
+            <p id="message" role="status"></p>
+
+        </form>
+
+
+        <p class="footer">
+            © 2026 Pink Access. Made with ♡
+        </p>
+
+    </div>
+
+    <script src="js/auth.js"></script>
+
+    <script>
+        const currentSession = getSession();
+
+        if (currentSession) {
+            window.location.replace(
+                "dashboard/" + getDashboard(currentSession.role)
+            );
+        }
+
+        document.getElementById("login-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const username =
+                    document.getElementById("username").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                const message =
+                    document.getElementById("message");
+
+                const user = login(username, password);
+
+                if (user) {
+                    window.location.href =
+                        "dashboard/" + getDashboard(user.role);
+                } else {
+                    message.textContent =
+                        "Incorrect username or password. Please try again.";
+                }
+            });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Pink Access</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff7fb;
+            color: #493344;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 255px;
+            background: white;
+            border-right: 1px solid #f5e1ec;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 35px;
+        }
+
+        .logo {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            background: linear-gradient(135deg,#f4a1c8,#d65396);
+            color: white;
+            font-size: 25px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+            color: #bd477f;
+        }
+
+        .brand p {
+            font-size: 10px;
+            color: #a18b9b;
+        }
+
+        .menu-title {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #b8a4b2;
+            padding: 10px;
+        }
+
+        .menu a {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            padding: 13px;
+            margin: 5px 0;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #887486;
+            font-size: 13px;
+            transition: .3s;
+        }
+
+        .menu a span {
+            font-size: 19px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #fce7f2;
+            color: #c34486;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg,#fff0f7,#fbd7e9);
+            padding: 17px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+        }
+
+        .student-card h4 {
+            color: #bd477f;
+            font-size: 13px;
+        }
+
+        .student-card p {
+            color: #98758a;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 7px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: #fff0f5;
+            color: #c34486;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #fbd7e9;
+        }
+
+        .main {
+            margin-left: 255px;
+            width: calc(100% - 255px);
+            padding: 30px 38px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+        }
+
+        .heading p {
+            font-size: 12px;
+            color: #a18b9b;
+            margin-top: 5px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 13px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px #eac9da55;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f9d7e8;
+            color: #bd477f;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+        }
+
+        .profile h4 {
+            font-size: 12px;
+        }
+
+        .profile p {
+            font-size: 10px;
+            color: #a18b9b;
+        }
+
+        .welcome {
+            padding: 34px;
+            border-radius: 22px;
+            background: linear-gradient(115deg,#ec8ab8,#cb4e91);
+            color: white;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 25px #dc78a544;
+        }
+
+        .welcome-label {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            background: #ffffff35;
+            font-size: 10px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 450px;
+        }
+
+        .welcome-art {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 105px;
+            opacity: .22;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+        }
+
+        .section-heading p {
+            color: #a18b9b;
+            font-size: 11px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #f8e5ef;
+            padding: 22px;
+            border-radius: 17px;
+            box-shadow: 0 5px 20px #e9c5d933;
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: #fce8f2;
+            color: #ce5b96;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h2 {
+            font-size: 21px;
+        }
+
+        .stat-card p {
+            font-size: 11px;
+            color: #a18b9b;
+            margin-top: 4px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 20px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #f8e5ef;
+            border-radius: 18px;
+            padding: 23px;
+            box-shadow: 0 5px 20px #e9c5d933;
+        }
+
+        .panel h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f7eaf1;
+            font-size: 11px;
+        }
+
+        .info-row:last-child {
+            border: none;
+        }
+
+        .info-row span:first-child {
+            color: #a18b9b;
+        }
+
+        .info-row strong {
+            color: #bd477f;
+            font-weight: 600;
+        }
+
+        .announcement {
+            display: flex;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f7eaf1;
+        }
+
+        .announcement:last-child {
+            border: none;
+        }
+
+        .announcement-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 11px;
+            background: #fce8f2;
+            color: #c34486;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .announcement h4 {
+            font-size: 11px;
+        }
+
+        .announcement p {
+            color: #a18b9b;
+            font-size: 10px;
+            margin-top: 4px;
+            line-height: 1.7;
+        }
+
+        .permission {
+            display: flex;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f7eaf1;
+            font-size: 11px;
+        }
+
+        .permission:last-child {
+            border: none;
+        }
+
+        .check {
+            color: #d65396;
+            font-size: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 28px 0 10px;
+            color: #b8a4b2;
+            font-size: 10px;
+        }
+
+        @media(max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: relative;
+                padding: 18px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .menu a {
+                font-size: 11px;
+                padding: 9px;
+            }
+
+            .student-card {
+                display: none;
+            }
+
+            .sidebar-bottom {
+                margin-top: 10px;
+            }
+
+            .main {
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                flex-wrap: wrap;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 20px;
+            }
+
+            .welcome-art {
+                right: 10px;
+                font-size: 70px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">♡</div>
+            <div>
+                <h2>Pink Access</h2>
+                <p>Role Management System</p>
+            </div>
+        </div>
+
+        <p class="menu-title">STUDENT MENU</p>
+
+        <nav class="menu">
+            <a href="#dashboard" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#profile">
+                <span>♙</span> My Profile
+            </a>
+
+            <a href="#academic">
+                <span>▤</span> Academic Records
+            </a>
+
+            <a href="#announcements">
+                <span>♡</span> Announcements
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="student-card">
+                <h4>♡ Student Portal</h4>
+                <p>Stay informed about your academic information and school announcements.</p>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main" id="dashboard">
+
+        <header class="topbar">
+
+            <div class="heading">
+                <h1>Student Dashboard</h1>
+                <p>Your personal student portal.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <h4 id="username">Student</h4>
+                    <p>Student Account</p>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="welcome">
+
+            <span class="welcome-label">STUDENT PORTAL</span>
+
+            <h2>Welcome, Student! 🌸</h2>
+
+            <p>
+                Your learning journey starts here. Stay updated,
+                explore your academic information, and keep moving
+                toward your goals.
+            </p>
+
+            <div class="welcome-art">♡</div>
+
+        </section>
+
+        <section>
+
+            <div class="section-heading">
+                <h3>My Overview</h3>
+                <p>Student account summary</p>
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon">♙</div>
+                    <h2>Profile</h2>
+                    <p>Personal information</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <h2>Academic</h2>
+                    <p>Academic information</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">♡</div>
+                    <h2>Basic</h2>
+                    <p>Access level</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="content-grid">
+
+            <section class="panel" id="profile">
+
+                <h3>♡ My Profile</h3>
+
+                <div class="info-row">
+                    <span>Username</span>
+                    <strong id="profileUsername">Student</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Account Type</span>
+                    <strong>Student</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Account Status</span>
+                    <strong>Active</strong>
+                </div>
+
+                <div class="info-row">
+                    <span>Access Level</span>
+                    <strong>Basic</strong>
+                </div>
+
+            </section>
+
+            <section class="panel" id="announcements">
+
+                <h3>♡ Announcements</h3>
+
+                <div class="announcement">
+                    <div class="announcement-icon">♡</div>
+                    <div>
+                        <h4>Welcome to Pink Access!</h4>
+                        <p>Your student dashboard is ready to use.</p>
+                    </div>
+                </div>
+
+                <div class="announcement">
+                    <div class="announcement-icon">▤</div>
+                    <div>
+                        <h4>Stay Updated</h4>
+                        <p>Check your school announcements regularly.</p>
+                    </div>
+                </div>
+
+                <div class="announcement">
+                    <div class="announcement-icon">✿</div>
+                    <div>
+                        <h4>Keep Learning</h4>
+                        <p>Continue working toward your academic goals.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="panel" id="academic" style="margin-top:20px;">
+
+            <h3>▤ Academic Information</h3>
+
+            <p style="font-size:12px;color:#a18b9b;line-height:2;">
+                This section is intended for viewing academic records
+                and other student-related information. Academic details
+                can be connected to a database in a future version.
+            </p>
+
+        </section>
+
+        <section class="panel" style="margin-top:20px;">
+
+            <h3>♡ Student Permissions</h3>
+
+            <div class="permission">
+                <span class="check">✓</span>
+                View personal information
+            </div>
+
+            <div class="permission">
+                <span class="check">✓</span>
+                View academic information
+            </div>
+
+            <div class="permission">
+                <span class="check">✓</span>
+                View announcements
+            </div>
+
+            <div class="permission">
+                <span class="check">✓</span>
+                Access student dashboard
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 Pink Access. Student Portal ♡
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/auth.js"></script>
+
+<script>
+    if (requireRole("student")) {
+
+        const session = getSession();
+
+        document.getElementById("username").textContent =
+            session.username;
+
+        document.getElementById("profileUsername").textContent =
+            session.username;
+    }
+</script>
+
+</body>
+</html>
