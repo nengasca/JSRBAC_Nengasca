@@ -4,214 +4,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>RBAC Login System</title>
 
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
-            background:
-                radial-gradient(circle at 10% 15%, #ffd6e9, transparent 30%),
-                radial-gradient(circle at 90% 85%, #f8c4df, transparent 30%),
-                linear-gradient(135deg, #fff8fc, #fce8f3);
+            min-height: 100vh;
+            margin: 0;
         }
 
-        .login-card {
-            width: 100%;
-            max-width: 420px;
-            padding: 42px;
-            background: rgba(255,255,255,.96);
-            border: 1px solid #ffe1ef;
-            border-radius: 25px;
-            box-shadow: 0 20px 60px rgba(199,72,132,.15);
-        }
-
-        .logo {
-            width: 75px;
-            height: 75px;
-            margin: auto;
-            display: grid;
-            place-items: center;
-            border-radius: 23px;
-            background: linear-gradient(135deg,#f29ac5,#c9367e);
-            color: white;
-            font-size: 35px;
-            box-shadow: 0 10px 20px #c9367e40;
+        .login-container {
+            background: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         h1 {
             text-align: center;
-            margin-top: 20px;
-            font-size: 28px;
-            color: #493344;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #a18b9b;
-            font-size: 12px;
-            margin: 8px 0 28px;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
+            color: #1e293b;
         }
 
         label {
             display: block;
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #493344;
+            margin-top: 15px;
         }
 
         input {
             width: 100%;
-            padding: 14px;
-            border: 1px solid #f1d5e3;
-            border-radius: 12px;
-            outline: none;
-            background: #fffafd;
-            font-family: inherit;
-            font-size: 13px;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
         }
 
-        input:focus {
-            border-color: #df6ba4;
-            box-shadow: 0 0 0 3px #fce0ed;
-        }
-
-        .login-btn {
+        button {
             width: 100%;
-            padding: 14px;
+            padding: 12px;
+            margin-top: 20px;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg,#ed82b7,#ce3d85);
+            border-radius: 6px;
+            background: #2563eb;
             color: white;
-            font-family: inherit;
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
             cursor: pointer;
-            transition: .3s;
         }
 
-        .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px #c9367e40;
+        button:hover {
+            background: #1d4ed8;
         }
 
         #message {
+            color: #dc2626;
             text-align: center;
-            color: #d62e65;
-            font-size: 12px;
-            margin-top: 13px;
         }
 
-        .demo {
-            margin-top: 25px;
-            padding: 16px;
-            border-radius: 13px;
-            background: #fff2f8;
-            font-size: 11px;
-            line-height: 2;
-            color: #806477;
-        }
-
-        .demo strong {
-            color: #bd477f;
-            font-size: 12px;
-        }
-
-        .footer {
-            text-align: center;
+        .accounts {
             margin-top: 20px;
-            color: #b8a4b2;
-            font-size: 10px;
-        }
-
-        @media(max-width: 480px) {
-            .login-card {
-                padding: 28px;
-            }
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-size: 13px;
+            line-height: 1.7;
         }
     </style>
 </head>
 
 <body>
 
-    <div class="login-card">
-
-        <div class="logo">♡</div>
-
-        <h1>Pink Access</h1>
-
-        <p class="subtitle">
-            Your space, your access, your dashboard.
-            <br>Welcome back! Please sign in.
-        </p>
+    <div class="login-container">
+        <h1>Login</h1>
 
         <form id="login-form">
 
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input
-                    type="text"
-                    id="username"
-                    placeholder="Enter your username"
-                    autocomplete="username"
-                    required
-                >
-            </div>
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username"
+                autocomplete="username"
+                required
+            >
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Enter your password"
-                    autocomplete="current-password"
-                    required
-                >
-            </div>
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter password"
+                autocomplete="current-password"
+                required
+            >
 
-            <button class="login-btn" type="submit">
-                Sign In →
-            </button>
-
-            <p id="message" role="status"></p>
+            <button type="submit">Login</button>
 
         </form>
 
+        <p id="message" role="status"></p>
 
-        <p class="footer">
-            © 2026 Pink Access. Made with ♡
-        </p>
-
+        
     </div>
 
     <script src="js/auth.js"></script>
 
     <script>
-        const currentSession = getSession();
+        // Redirect if already logged in
+        const savedSession = getSession();
 
-        if (currentSession) {
-            window.location.replace(
-                "dashboard/" + getDashboard(currentSession.role)
-            );
+        if (savedSession) {
+            window.location.href =
+                "dashboard/" + getDashboard(savedSession.role);
         }
 
+        // Login form
         document.getElementById("login-form")
             .addEventListener("submit", function(event) {
 
@@ -226,14 +141,14 @@
                 const message =
                     document.getElementById("message");
 
-                const user = login(username, password);
+                const session = login(username, password);
 
-                if (user) {
+                if (session) {
                     window.location.href =
-                        "dashboard/" + getDashboard(user.role);
+                        "dashboard/" + getDashboard(session.role);
                 } else {
                     message.textContent =
-                        "Incorrect username or password. Please try again.";
+                        "Invalid username or password.";
                 }
             });
     </script>
